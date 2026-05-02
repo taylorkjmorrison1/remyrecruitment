@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remy — UK Staffing, Done Fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1f3d;
+    --paper: #f0f4ff;
+    --accent: #1a56db;
+    --accent2: #1e3a8a;
+    --accent-light: #3b82f6;
+    --mid: #5a6a8a;
+    --card: #ffffff;
+    --border: #d1daf0;
+    --tag-bg: #e8eefb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(240,244,255,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent2) !important; }
+
+  /* HERO */
+  .hero-wrap {
+    max-width: 100%;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(8rem, 22vw, 22rem);
+    font-weight: 800;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8rem 2rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.35);
+    color: #93c5fd;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-label::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: white;
+    max-width: 900px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent-light);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.65;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(26,86,219,0.45);
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26,86,219,0.55);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.85);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.04em;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.1rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADERS */
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(26,86,219,0.08);
+    border: 1px solid rgba(26,86,219,0.2);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 540px;
+    line-height: 1.65;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* EMPLOYERS */
+  #employers {
+    background: white;
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+
+  .employers-inner { max-width: 1100px; margin: 0 auto; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  .pain-list li::before {
+    content: '✓';
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+
+  .employer-card {
+    background: var(--ink);
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+
+  .employer-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    color: white;
+  }
+
+  .employer-card p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .employer-card .btn-primary { display: block; text-align: center; margin-top: 1.5rem; }
+
+  /* CANDIDATES */
+  #candidates {
+    max-width: 100%;
+    padding: 5rem 2rem;
+    background: var(--paper);
+  }
+
+  .candidates-inner { max-width: 1100px; margin: 0 auto; }
+
+  .candidate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .cand-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cand-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,86,219,0.1);
+  }
+
+  .cand-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cand-card p {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .cand-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+  .cand-cta-row {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-dark:hover { background: var(--accent2); }
+
+  .trust-note { font-size: 0.85rem; color: var(--mid); font-weight: 300; }
+
+  /* HOW IT WORKS */
+  #how {
+    background: var(--accent2);
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+
+  #how .section-tag {
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .how-inner { max-width: 1100px; margin: 0 auto; }
+  #how h2 { color: white; }
+  #how .section-sub { color: rgba(255,255,255,0.6); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.12);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ROLES */
+  #roles {
+    max-width: 100%;
+    padding: 5rem 2rem;
+    background: white;
+  }
+
+  .roles-inner { max-width: 1100px; margin: 0 auto; }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .role-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    background: var(--paper);
+    transition: border-color 0.2s;
+  }
+
+  .role-card:hover { border-color: var(--accent); }
+
+  .role-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .role-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .role-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--mid);
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  #contact {
+    max-width: 100%;
+    padding: 5rem 2rem;
+    background: var(--paper);
+  }
+
+  .contact-inner { max-width: 1100px; margin: 0 auto; }
+
+  .form-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.35rem;
+    width: fit-content;
+  }
+
+  .tab-btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--mid);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .tab-btn.active {
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 700px;
+  }
+
+  .form-grid .full { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+  }
+
+  textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit {
+    margin-top: 1.5rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.9rem 2.5rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(26,86,219,0.3);
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26,86,219,0.4);
+  }
+
+  .urgency-note { margin-top: 1rem; font-size: 0.8rem; color: var(--mid); font-style: italic; }
+
+  .success-msg {
+    display: none;
+    background: var(--accent2);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    font-weight: 500;
+    max-width: 700px;
+  }
+
+  /* CLOSING CTA */
+  #closing {
+    max-width: 100%;
+    padding: 6rem 2rem;
+    background: var(--ink);
+    text-align: center;
+  }
+
+  .closing-inner { max-width: 700px; margin: 0 auto; }
+
+  #closing h2 {
+    color: white;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 1rem;
+  }
+
+  #closing p {
+    color: rgba(255,255,255,0.55);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  #closing .hero-buttons { justify-content: center; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  footer strong { color: rgba(255,255,255,0.6); }
+
+  /* ===================== AI CHATBOT ===================== */
+  #chat-bubble {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+  }
+
+  #chat-toggle {
+    width: 60px; height: 60px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(26,86,219,0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  #chat-toggle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 32px rgba(26,86,219,0.55);
+  }
+
+  #chat-toggle svg { width: 26px; height: 26px; fill: white; transition: opacity 0.2s; }
+  #chat-toggle .icon-close { display: none; }
+
+  #chat-toggle.open .icon-chat { display: none; }
+  #chat-toggle.open .icon-close { display: block; }
+
+  .chat-notif {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  #chat-window {
+    position: absolute;
+    bottom: 72px;
+    right: 0;
+    width: 360px;
+    max-height: 520px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(15,31,61,0.18);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    animation: chatIn 0.25s ease;
+  }
+
+  #chat-window.open { display: flex; }
+
+  @keyframes chatIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .chat-header {
+    background: var(--ink);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .chat-avatar {
+    width: 38px; height: 38px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .chat-header-info {}
+  .chat-header-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: white;
+  }
+
+  .chat-header-status {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .chat-header-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .chat-suggested {
+    padding: 0.75rem 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .suggest-btn {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .suggest-btn:hover {
+    background: var(--tag-bg);
+    border-color: var(--accent);
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-behavior: smooth;
+  }
+
+  .msg {
+    max-width: 88%;
+    padding: 0.65rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    animation: msgIn 0.2s ease;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.bot {
+    background: var(--paper);
+    color: var(--ink);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .msg.user {
+    background: var(--accent);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg-typing {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    padding: 0.65rem 1rem;
+    border-radius: 14px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .msg-typing span {
+    width: 6px; height: 6px;
+    background: var(--mid);
+    border-radius: 50%;
+    animation: typing 1.2s infinite;
+    display: inline-block;
+  }
+
+  .msg-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .msg-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--border);
+    background: white;
+  }
+
+  #chat-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.55rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  #chat-input:focus { border-color: var(--accent); }
+
+  #chat-send {
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  #chat-send:hover { background: var(--accent2); }
+  #chat-send svg { width: 16px; height: 16px; fill: white; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .two-col, .candidate-grid, .steps, .roles-grid, .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full { grid-column: 1; }
+    .hero-stats { gap: 2rem; }
+    h1 { font-size: 2.5rem; }
+    .two-col { gap: 2rem; }
+    #chat-window { width: calc(100vw - 3rem); right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Remy</a>
+  <div class="nav-links">
+    <a href="#employers">Employers</a>
+    <a href="#candidates">Find Work</a>
+    <a href="#how">How It Works</a>
+    <a href="#roles">Roles</a>
+    <a href="#hire" class="nav-cta">Post a Vacancy</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-bg-text">REMY</div>
+  <div class="hero-inner">
+    <div class="hero-label">UK Recruitment — Personal, Fast, Reliable</div>
+    <h1>Staff hired.<br><em>Shifts filled.</em><br>No fuss.</h1>
+    <p class="hero-sub">Remy connects UK businesses with pre-screened hospitality, warehouse, admin, and field sales workers — typically within 24–48 hours.</p>
+    <div class="hero-buttons">
+      <a href="#hire" class="btn-primary">Hire Staff Now →</a>
+      <a href="#apply" class="btn-secondary">I'm Looking for Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">24hr</div>
+        <div class="stat-label">Average fill time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Sectors covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Zero</div>
+        <div class="stat-label">Hidden fees</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">UK-wide</div>
+        <div class="stat-label">Coverage</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMPLOYERS -->
+<div id="employers">
+  <div class="employers-inner">
+    <div class="two-col">
+      <div>
+        <span class="section-tag">For Employers</span>
+        <h2>Stop chasing staff. Start working.</h2>
+        <p class="section-sub">Whether you need one extra pair of hands or a team for a busy weekend — I make it simple.</p>
+        <ul class="pain-list">
+          <li>No-shows and last-minute gaps covered fast</li>
+          <li>Pre-screened candidates — right-to-work verified</li>
+          <li>Flexible: temp, long-term, or ongoing cover</li>
+          <li>No contracts or retainers — pay only when you hire</li>
+          <li>One point of contact, quick turnaround</li>
+          <li>Hospitality, warehouse, admin, and field sales staff all in one place</li>
+        </ul>
+        <a href="#hire" class="btn-primary">Hire Staff →</a>
+      </div>
+      <div class="employer-card">
+        <h3>How employers work with me</h3>
+        <p>Tell me the role, the hours, and when you need cover. I'll come back to you the same day with candidates ready to go.</p>
+        <div class="pain-list">
+          <li>Submit your requirement in 2 minutes</li>
+          <li>Receive shortlisted profiles within hours</li>
+          <li>Confirm and your candidate starts — done</li>
+        </div>
+        <a href="#hire" class="btn-primary">Submit a Vacancy →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CANDIDATES -->
+<div id="candidates">
+  <div class="candidates-inner">
+    <span class="section-tag">For Candidates</span>
+    <h2>Work that fits<br>your life.</h2>
+    <p class="section-sub">Register once. I match you to roles that suit your availability, location, and experience — and I move quickly.</p>
+    <div class="candidate-grid">
+      <div class="cand-card">
+        <span class="cand-icon">⚡</span>
+        <h3>Fast Placement</h3>
+        <p>Most candidates are matched and placed within 1–3 days of registering. No waiting weeks for a reply.</p>
+      </div>
+      <div class="cand-card">
+        <span class="cand-icon">📍</span>
+        <h3>Local Roles</h3>
+        <p>I focus on real, local jobs — not listings scraped from the internet. Your commute matters.</p>
+      </div>
+      <div class="cand-card">
+        <span class="cand-icon">🙌</span>
+        <h3>No Experience? No Problem</h3>
+        <p>Many of my roles are entry-level. If you're reliable, punctual, and ready to work — I'll find you a fit.</p>
+      </div>
+      <div class="cand-card">
+        <span class="cand-icon">💬</span>
+        <h3>Talk to Me Directly</h3>
+        <p>You'll talk to me directly — not an automated inbox. I keep you informed at every step.</p>
+      </div>
+    </div>
+    <div class="cand-cta-row">
+      <a href="#apply" class="btn-dark">Register for Work →</a>
+      <span class="trust-note">Free to register. No catches. UK workers only.</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+  <div class="how-inner">
+    <span class="section-tag">How It Works</span>
+    <h2>Three steps. That's it.</h2>
+    <p class="section-sub">No drawn-out process. No unnecessary complexity. Just a fast, honest service that gets people working.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Tell Me What You Need</h3>
+        <p>Fill in the short form below — whether you're an employer with a vacancy or a candidate looking for work. Takes under 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>I Match & Verify</h3>
+        <p>I review your submission and match you with the right fit. All candidates are right-to-work verified before I make an introduction.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Confirmed & Ready</h3>
+        <p>I connect employer and candidate directly. You confirm the details and your new hire is ready to start — often within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLES -->
+<div id="roles">
+  <div class="roles-inner">
+    <span class="section-tag">Job Types</span>
+    <h2>Roles I fill.</h2>
+    <p class="section-sub">I specialise in four sectors — and keep it tight so I can do each one properly.</p>
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="role-icon">🍽️</span>
+        <h3>Hospitality</h3>
+        <div class="role-tags">
+          <span class="tag">Bar Staff</span>
+          <span class="tag">Waiters / Waitresses</span>
+          <span class="tag">Kitchen Porters</span>
+          <span class="tag">Baristas</span>
+          <span class="tag">Events Staff</span>
+          <span class="tag">Front of House</span>
+        </div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">📦</span>
+        <h3>Warehouse & Logistics</h3>
+        <div class="role-tags">
+          <span class="tag">Pickers & Packers</span>
+          <span class="tag">Fulfilment Staff</span>
+          <span class="tag">Goods In / Out</span>
+          <span class="tag">Forklift Drivers</span>
+          <span class="tag">Warehouse Operatives</span>
+          <span class="tag">Stock Controllers</span>
+        </div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">💼</span>
+        <h3>Admin & Customer Service</h3>
+        <div class="role-tags">
+          <span class="tag">Data Entry</span>
+          <span class="tag">Receptionist</span>
+          <span class="tag">Customer Service Advisor</span>
+          <span class="tag">Office Admin</span>
+          <span class="tag">Call Handling</span>
+          <span class="tag">General Admin</span>
+        </div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">📣</span>
+        <h3>Field Sales</h3>
+        <div class="role-tags">
+          <span class="tag">Field Sales Rep</span>
+          <span class="tag">Door-to-Door Sales</span>
+          <span class="tag">Brand Ambassador</span>
+          <span class="tag">Promotions Staff</span>
+          <span class="tag">Charity Fundraiser</span>
+          <span class="tag">Lead Generator</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMPLOYER FORM SECTION -->
+<div id="hire" style="background:white; max-width:100%; padding:5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;">
+      <div>
+        <span class="section-tag">For Employers</span>
+        <h2>Post a vacancy.<br>Hear back today.</h2>
+        <p class="section-sub">Fill in the form and I'll come back to you the same working day with pre-screened candidates ready to go.</p>
+        <ul class="pain-list" style="margin-bottom:2rem;">
+          <li>Right-to-work checks handled by me</li>
+          <li>Temp, long-term, or permanent cover available</li>
+          <li>No contracts, no retainers — pay only when you hire</li>
+          <li>One point of contact throughout</li>
+          <li>Typical turnaround: 24–48 hours</li>
+        </ul>
+        <div style="background:var(--paper); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem;">
+          <p style="font-size:0.85rem; color:var(--mid); font-weight:500; margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.05em;">📞 Prefer to email?</p>
+          <p style="font-size:1rem; font-weight:600; color:var(--ink);">hello@remyrecruits.co.uk</p>
+          <p style="font-size:0.85rem; color:var(--mid); margin-top:0.25rem;">I reply to every message the same day.</p>
+        </div>
+      </div>
+      <div style="background:var(--paper); border:1px solid var(--border); border-radius:20px; padding:2rem;">
+        <p style="font-family:Syne,sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:1.5rem; color:var(--ink);">🏢 Employer Vacancy Form</p>
+        <form id="employer-form" onsubmit="handleSubmit(event,'employer-success')">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div><label>Company Name *</label><input type="text" name="company" placeholder="e.g. The Crown Hotel" required></div>
+            <div><label>Your Full Name *</label><input type="text" name="name" placeholder="First &amp; last name" required></div>
+            <div><label>Job Title / Role *</label><input type="text" name="jobtitle" placeholder="e.g. Hiring Manager" required></div>
+            <div><label>Phone Number *</label><input type="tel" name="phone" placeholder="07xxx xxxxxx" required></div>
+            <div style="grid-column:1/-1;"><label>Email Address *</label><input type="email" name="email" placeholder="you@company.com" required></div>
+            <div><label>Town / City *</label><input type="text" name="location" placeholder="e.g. Manchester" required></div>
+            <div><label>Number of Staff Needed *</label>
+              <select name="headcount" required>
+                <option value="">Select...</option>
+                <option>1 person</option><option>2–3 people</option><option>4–5 people</option><option>6–10 people</option><option>10+ people</option>
+              </select>
+            </div>
+            <div><label>Role(s) Needed *</label>
+              <select name="role" required>
+                <option value="">Select a role...</option>
+                <optgroup label="Hospitality">
+                  <option>Bar Staff</option><option>Waiting Staff</option><option>Kitchen Porter</option><option>Barista</option><option>Events / Front of House</option>
+                </optgroup>
+                <optgroup label="Warehouse &amp; Logistics">
+                  <option>Picker / Packer</option><option>Warehouse Operative</option><option>Forklift Driver</option><option>Goods In / Out</option><option>Stock Controller</option>
+                </optgroup>
+                <optgroup label="Admin &amp; Customer Service">
+                  <option>Admin / Data Entry</option><option>Receptionist</option><option>Customer Service Advisor</option><option>Call Handler</option>
+                </optgroup>
+                <optgroup label="Field Sales">
+                  <option>Field Sales Rep</option><option>Brand Ambassador / Promotions</option><option>Door-to-Door Sales</option><option>Charity Fundraiser</option><option>Lead Generator</option>
+                </optgroup>
+                <option>Multiple / Other</option>
+              </select>
+            </div>
+            <div><label>Contract Type *</label>
+              <select name="contract" required>
+                <option value="">Select...</option>
+                <option>Temporary / One-off</option><option>Short-term cover (days/weeks)</option><option>Ongoing / rolling</option><option>Permanent placement</option>
+              </select>
+            </div>
+            <div><label>How Urgent? *</label>
+              <select name="urgency" required>
+                <option value="">Select urgency...</option>
+                <option>Immediate (today / tomorrow)</option><option>This week</option><option>Within 2 weeks</option><option>Flexible / planning ahead</option>
+              </select>
+            </div>
+            <div><label>Hours / Shift Pattern</label><input type="text" name="hours" placeholder="e.g. Mon–Fri 9–5, or evenings"></div>
+            <div><label>Pay Rate (if known)</label><input type="text" name="payrate" placeholder="e.g. £12/hr or negotiable"></div>
+            <div style="grid-column:1/-1;"><label>Anything Else I Should Know? (optional)</label><textarea name="details" placeholder="e.g. dress code, site access, parking, DBS required, uniform provided..."></textarea></div>
+            <div style="grid-column:1/-1; display:flex; align-items:flex-start; gap:0.6rem;">
+              <input type="checkbox" id="emp-consent" name="consent" required style="width:auto; margin-top:3px; flex-shrink:0;">
+              <label for="emp-consent" style="font-size:0.8rem; text-transform:none; letter-spacing:0; font-weight:400; color:var(--mid); cursor:pointer;">I agree to be contacted by Remy regarding this vacancy. Details will only be used to match suitable candidates. *</label>
+            </div>
+          </div>
+          <button type="submit" class="form-submit" style="width:100%; margin-top:1.25rem;">Submit Vacancy &rarr;</button>
+          <p class="urgency-note">⚡ I respond to all employer enquiries the same working day.</p>
+        </form>
+        <div id="employer-success" class="success-msg">✅ Vacancy received! I'll review your requirements and be in touch today with pre-screened candidates.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIVIDER BAND -->
+<div style="background:var(--accent2); padding:3rem 2rem; text-align:center;">
+  <div style="max-width:700px; margin:0 auto;">
+    <p style="font-family:Syne,sans-serif; font-size:1.4rem; font-weight:700; color:white; margin-bottom:0.5rem;">Looking for work instead?</p>
+    <p style="color:rgba(255,255,255,0.6); font-size:0.95rem; margin-bottom:1.5rem; font-weight:300;">Scroll down to register as a candidate — it's free and takes 2 minutes.</p>
+    <a href="#apply" style="background:white; color:var(--accent2); padding:0.75rem 2rem; border-radius:100px; font-weight:700; font-size:0.95rem; text-decoration:none; display:inline-block;">Register for Work &darr;</a>
+  </div>
+</div>
+
+<!-- CANDIDATE FORM SECTION -->
+<div id="apply" style="background:var(--paper); max-width:100%; padding:5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;">
+      <div style="background:white; border:1px solid var(--border); border-radius:20px; padding:2rem;">
+        <p style="font-family:Syne,sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:1.5rem; color:var(--ink);">👤 Candidate Registration Form</p>
+        <form id="candidate-form" onsubmit="handleSubmit(event,'candidate-success')">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div><label>Full Name *</label><input type="text" name="name" placeholder="First &amp; last name" required></div>
+            <div><label>Date of Birth *</label><input type="date" name="dob" required></div>
+            <div><label>Phone Number *</label><input type="tel" name="phone" placeholder="07xxx xxxxxx" required></div>
+            <div><label>Email Address *</label><input type="email" name="email" placeholder="you@email.com" required></div>
+            <div style="grid-column:1/-1;"><label>Full Address / Postcode *</label><input type="text" name="address" placeholder="e.g. 14 High Street, Glasgow, G1 1AA" required></div>
+            <div><label>Right to Work in UK *</label>
+              <select name="rtw" required>
+                <option value="">Select...</option>
+                <option>Yes — UK / Irish citizen</option><option>Yes — valid work visa</option><option>Yes — EU settled status</option><option>Not sure — need advice</option>
+              </select>
+            </div>
+            <div><label>National Insurance No.</label><input type="text" name="ni" placeholder="e.g. AB 12 34 56 C"></div>
+            <div><label>Job Type Preference *</label>
+              <select name="jobtype" required>
+                <option value="">Select type...</option>
+                <option>Hospitality (bar, waiting, kitchen)</option><option>Warehouse / Logistics</option><option>Admin / Customer Service</option><option>Field Sales / Promotions</option><option>Open to anything</option>
+              </select>
+            </div>
+            <div><label>Availability *</label>
+              <select name="availability" required>
+                <option value="">Select...</option>
+                <option>Full-time (any hours)</option><option>Part-time</option><option>Weekdays only</option><option>Evenings &amp; weekends</option><option>Weekends only</option><option>Flexible / any hours</option>
+              </select>
+            </div>
+            <div><label>Earliest Start Date *</label>
+              <select name="startdate" required>
+                <option value="">Select...</option>
+                <option>Immediately</option><option>Within 1 week</option><option>Within 2 weeks</option><option>1 month+</option>
+              </select>
+            </div>
+            <div><label>Expected Pay Rate</label>
+              <select name="payexpect">
+                <option value="">Select...</option>
+                <option>National Minimum Wage</option><option>£11–£12/hr</option><option>£12–£14/hr</option><option>£14–£16/hr</option><option>£16+/hr</option><option>Open / negotiable</option>
+              </select>
+            </div>
+            <div><label>Do You Drive? *</label>
+              <select name="driving" required>
+                <option value="">Select...</option>
+                <option>Yes — full UK licence</option><option>Yes — provisional licence</option><option>No</option>
+              </select>
+            </div>
+            <div style="grid-column:1/-1;"><label>Work Experience *</label><textarea name="experience" style="min-height:110px;" placeholder="Tell me about any relevant experience — even entry-level. Include job titles, how long, and what you did. E.g. 'Bar staff at The Crown for 8 months — served customers, handled cash, cleaned down.' No experience? Just say so — I place beginners too." required></textarea></div>
+            <div style="grid-column:1/-1;"><label>Any Qualifications or Certificates? (optional)</label><input type="text" name="quals" placeholder="e.g. Personal Licence, Food Hygiene Level 2, Forklift, First Aid..."></div>
+            <div style="grid-column:1/-1;"><label>Anything Else I Should Know? (optional)</label><textarea name="notes" placeholder="e.g. preferred location, travel distance, languages spoken, any gaps in employment..."></textarea></div>
+            <div style="grid-column:1/-1; display:flex; align-items:flex-start; gap:0.6rem;">
+              <input type="checkbox" id="cand-consent" name="consent" required style="width:auto; margin-top:3px; flex-shrink:0;">
+              <label for="cand-consent" style="font-size:0.8rem; text-transform:none; letter-spacing:0; font-weight:400; color:var(--mid); cursor:pointer;">I agree to Remy storing and using my details to match me to suitable roles. I can withdraw consent at any time by emailing hello@remyrecruits.co.uk *</label>
+            </div>
+          </div>
+          <button type="submit" class="form-submit" style="width:100%; margin-top:1.25rem;">Register for Work &rarr;</button>
+          <p class="urgency-note">🙌 Free to register. No catches. I aim to be in touch within 24 hours.</p>
+        </form>
+        <div id="candidate-success" class="success-msg">✅ You're registered! I'll review your profile and be in touch within 24 hours with suitable roles.</div>
+      </div>
+      <div>
+        <span class="section-tag">For Candidates</span>
+        <h2>Register once.<br>I'll find you work.</h2>
+        <p class="section-sub">Fill in the form and I'll match you to local roles that fit your schedule, location, and experience. Most people hear back within 24 hours.</p>
+        <ul class="pain-list" style="margin-bottom:2rem;">
+          <li>Completely free to register — no fees ever</li>
+          <li>Entry-level roles available — experience not always required</li>
+          <li>Temp, part-time, and full-time positions</li>
+          <li>I deal with the employer so you don't have to</li>
+          <li>Real roles, real pay, real people</li>
+        </ul>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div style="background:var(--tag-bg); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <span style="font-size:1.5rem;">⚡</span>
+            <div><p style="font-weight:600; font-size:0.9rem; color:var(--ink); margin-bottom:0.2rem;">Fast responses</p><p style="font-size:0.85rem; color:var(--mid); font-weight:300;">Most candidates hear back within 24 hours of registering.</p></div>
+          </div>
+          <div style="background:var(--tag-bg); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <span style="font-size:1.5rem;">🛡️</span>
+            <div><p style="font-weight:600; font-size:0.9rem; color:var(--ink); margin-bottom:0.2rem;">Your data is safe</p><p style="font-size:0.85rem; color:var(--mid); font-weight:300;">Your details are only used to match you to relevant roles. Never sold or shared without consent.</p></div>
+          </div>
+          <div style="background:var(--tag-bg); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem; display:flex; gap:1rem; align-items:flex-start;">
+            <span style="font-size:1.5rem;">💬</span>
+            <div><p style="font-weight:600; font-size:0.9rem; color:var(--ink); margin-bottom:0.2rem;">You talk to me, not a bot</p><p style="font-size:0.85rem; color:var(--mid); font-weight:300;">I'll be your single point of contact from registration to placement.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<div id="faq" style="background:white; max-width:100%; padding:5rem 2rem;">
+  <div style="max-width:800px; margin:0 auto;">
+    <span class="section-tag">FAQs</span>
+    <h2>Common questions.</h2>
+    <p class="section-sub">Answers for employers and candidates alike.</p>
+    <div id="faq-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+  </div>
+</div>
+
+<!-- Contact anchor for nav -->
+<div id="contact"></div>
+
+<!-- CLOSING CTA -->
+<div id="closing">
+  <div class="closing-inner">
+    <h2>Still on the fence?<br>Don't be.</h2>
+    <p>Real businesses. Real workers. No fluff, no delays, no excuses. If you need staff fast or want work this week — start here.</p>
+    <div class="hero-buttons">
+      <a href="#hire" class="btn-primary">Hire Staff Now →</a>
+      <a href="#apply" class="btn-secondary">Find Me Work</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Remy</strong> — UK Recruitment &nbsp;|&nbsp; Hospitality · Warehouse · Admin · Field Sales &nbsp;|&nbsp; hello@remyrecruits.co.uk &nbsp;|&nbsp; © 2025 Remy. All rights reserved.</p>
+  <p style="margin-top:0.5rem;">Registered in England &amp; Wales &nbsp;|&nbsp; <a href="#" style="color:rgba(255,255,255,0.3);">Privacy Policy</a></p>
+</footer>
+
+<!-- ===================== AI CHATBOT ===================== -->
+<div id="chat-bubble">
+  <div id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Remy AI</div>
+        <div class="chat-header-status">Online — ask me anything</div>
+      </div>
+    </div>
+    <div class="chat-suggested">
+      <button class="suggest-btn" onclick="quickAsk('How quickly can you fill a role?')">⚡ How fast?</button>
+      <button class="suggest-btn" onclick="quickAsk('What does it cost to hire?')">💷 Costs?</button>
+      <button class="suggest-btn" onclick="quickAsk('I\'m looking for work, what do I do?')">👤 Find work</button>
+      <button class="suggest-btn" onclick="quickAsk('What sectors do you cover?')">📋 Sectors</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off" />
+      <button id="chat-send" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="chat-toggle" onclick="toggleChat()">
+    <svg class="icon-chat" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    <svg class="icon-close" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    <span class="chat-notif">1</span>
+  </button>
+</div>
+
+<script>
+  /* ---- FORM LOGIC ---- */
+  function handleSubmit(e, successId) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ---- CHATBOT LOGIC ---- */
+  let chatOpen = false;
+  let greeted = false;
+
+  const QA = [
+    {
+      keys: ['fast','quick','long','soon','speed','24','time','how quickly','turnaround'],
+      answer: "Most roles are filled within 24–48 hours. For urgent cover (same day or next day), just flag it in your message or the form and I'll prioritise it immediately."
+    },
+    {
+      keys: ['cost','fee','charge','price','pay','money','expensive','cheap','invoice','rate'],
+      answer: "There are no upfront fees or retainers. You only pay once you hire someone. I'll always be transparent about rates before making any introduction — no hidden costs, ever."
+    },
+    {
+      keys: ['candidate','find work','looking for work','need a job','job','work','register','cv','apply'],
+      answer: "To register for work, scroll down to the 'Get Started' form and select 'I Need Work'. Fill in your details and I'll be in touch within 24 hours with suitable roles. It's completely free."
+    },
+    {
+      keys: ['sector','cover','industry','type','hospitality','warehouse','admin','sales','field'],
+      answer: "I cover four sectors: Hospitality (bar staff, waiters, kitchen porters), Warehouse & Logistics (pickers, packers, forklift), Admin & Customer Service (data entry, receptionists, advisors), and Field Sales (brand ambassadors, door-to-door, charity fundraisers)."
+    },
+    {
+      keys: ['right to work','legal','check','verify','dbs','crb','complian','uk','visa'],
+      answer: "All candidates are right-to-work verified before I make any introduction. This means you can hire with confidence. I handle the checks — you just confirm and they start."
+    },
+    {
+      keys: ['temp','temporary','contract','permanent','ongoing','perm','long term','short term'],
+      answer: "I cover everything from same-day temp cover to long-term and permanent placements. Just let me know what kind of arrangement you need and I'll match accordingly."
+    },
+    {
+      keys: ['experience','no experience','entry','junior','trained','skilled','unskilled'],
+      answer: "Many of the roles I fill are entry-level — no prior experience needed. If a candidate is reliable, punctual, and willing to work, that often matters more than a CV. I place people from all backgrounds."
+    },
+    {
+      keys: ['location','area','city','region','where','uk','england','scotland','wales','glasgow','london','manchester','birmingham'],
+      answer: "I cover the whole of the UK. Whether you're in London, Glasgow, Manchester, Birmingham or anywhere in between — I can help find staff or work in your area."
+    },
+    {
+      keys: ['contact','email','phone','call','speak','talk','reach','get in touch','message'],
+      answer: "The easiest way to get in touch is via the form at the bottom of the page. You can also email hello@remyrecruits.co.uk — I aim to reply the same working day."
+    },
+    {
+      keys: ['contract','terms','agreement','sign','commitment','tie in','lock'],
+      answer: "There are no long-term contracts or tie-ins. You can use me as and when you need staff, with no obligation to use me again. It's a straightforward, no-nonsense arrangement."
+    },
+    {
+      keys: ['guarantee','replacement','no show','reliable','quality','standard'],
+      answer: "If a placed candidate doesn't show or isn't the right fit, I'll work quickly to find a replacement. I take quality seriously — my reputation depends on getting it right for both sides."
+    },
+    {
+      keys: ['how','work','process','step','does it work'],
+      answer: "It's simple: 1️⃣ Submit your vacancy or candidate profile via the form. 2️⃣ I review, match, and verify. 3️⃣ I connect you directly and your hire is ready to start — often within 24 hours."
+    },
+    {
+      keys: ['hello','hi','hey','morning','afternoon','evening','hiya'],
+      answer: "Hey! 👋 I'm Remy's AI assistant. I can answer questions about hiring staff, finding work, costs, sectors, and how the process works. What can I help you with?"
+    },
+    {
+      keys: ['thank','thanks','cheers','great','perfect','brilliant','helpful'],
+      answer: "No problem at all! If you're ready to get started, just scroll down to the form. Otherwise, feel free to ask me anything else. 😊"
+    },
+    {
+      keys: ['who','what is remy','about','founder','person','human','real'],
+      answer: "Remy is a UK-based micro recruitment agency run by a real person — not a faceless corporate agency. The personal approach means faster responses, honest communication, and real care about getting the right match."
+    },
+  ];
+
+  function getBotReply(input) {
+    const lower = input.toLowerCase();
+    for (const qa of QA) {
+      if (qa.keys.some(k => lower.includes(k))) return qa.answer;
+    }
+    return "That's a great question — I might not have a specific answer for that one. For anything detailed, feel free to fill in the form at the bottom of the page or email hello@remyrecruits.co.uk and I'll get back to you the same day.";
+  }
+
+  function appendMsg(text, type) {
+    const box = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + type;
+    msg.textContent = text;
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function showTyping() {
+    const box = document.getElementById('chat-messages');
+    const t = document.createElement('div');
+    t.className = 'msg-typing';
+    t.id = 'typing-indicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    box.appendChild(t);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing-indicator');
+    if (t) t.remove();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    appendMsg(text, 'user');
+    input.value = '';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      appendMsg(getBotReply(text), 'bot');
+    }, 900 + Math.random() * 400);
+  }
+
+  function quickAsk(text) {
+    document.getElementById('chat-input').value = text;
+    sendMessage();
+  }
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    const win = document.getElementById('chat-window');
+    const btn = document.getElementById('chat-toggle');
+    const notif = btn.querySelector('.chat-notif');
+    win.classList.toggle('open', chatOpen);
+    btn.classList.toggle('open', chatOpen);
+    if (notif) notif.remove();
+    if (chatOpen && !greeted) {
+      greeted = true;
+      setTimeout(() => {
+        appendMsg("Hi there! 👋 I'm Remy's AI assistant. Ask me anything about finding staff, finding work, costs, or how the process works.", 'bot');
+      }, 300);
+    }
+  }
+
+
+  /* ---- FAQ LOGIC ---- */
+  const faqs = [
+    { q: "How quickly can you fill a role?", a: "Most roles are filled within 24–48 hours. For urgent same-day or next-day cover, flag it clearly in the form and I'll prioritise it immediately." },
+    { q: "What does it cost to hire through Remy?", a: "There are no upfront fees or retainers. You only pay once you hire someone. I'll always be clear about rates before making any introduction — no hidden costs." },
+    { q: "Do you verify candidates before introducing them?", a: "Yes. All candidates are right-to-work verified before I make any introduction. You can hire with confidence — I handle the checks." },
+    { q: "Can you cover temporary or last-minute shifts?", a: "Absolutely. Same-day, next-day, weekend cover, seasonal surges — if you have a gap, get in touch and I'll do my best to fill it fast." },
+    { q: "What sectors do you cover?", a: "I cover four sectors: Hospitality (bar staff, waiters, kitchen porters, baristas), Warehouse & Logistics (pickers, packers, forklift drivers), Admin & Customer Service (data entry, receptionists, advisors), and Field Sales (brand ambassadors, door-to-door, charity fundraisers)." },
+    { q: "Is there a minimum number of hours or days I need to hire for?", a: "No minimum. Whether it's a single shift or an ongoing arrangement, I can help. Just let me know what you need." },
+    { q: "I'm looking for work — is it really free to register?", a: "Yes, completely free. I never charge candidates. I'm paid by the employers I work with, so there's nothing for you to pay, ever." },
+    { q: "I have no experience — can I still register?", a: "Yes. Many of my roles are entry-level and experience isn't always required. If you're reliable, punctual, and ready to work, I'll find something suitable." },
+    { q: "How long does it take to hear back after registering?", a: "I aim to be in touch within 24 hours. In practice, many candidates hear back the same day they register." },
+    { q: "What areas do you cover?", a: "UK-wide. Whether you're in London, Glasgow, Manchester, Birmingham, or elsewhere — I can help." },
+    { q: "Do I need to sign a long-term contract?", a: "No. There are no tie-ins or long-term commitments for employers. You can use Remy as and when you need, with no obligation." },
+    { q: "What happens if a placed candidate doesn't show up?", a: "If a placed candidate doesn't show or isn't the right fit, I'll act quickly to find a replacement. Getting it right matters to my reputation as much as yours." },
+    { q: "Can I hire someone on a permanent basis?", a: "Yes. I handle temp, short-term, ongoing, and permanent placements. Just let me know what type of arrangement you're looking for." },
+    { q: "Is my data kept private?", a: "Yes. All candidate and employer data is used only to facilitate placements. It's never sold or shared without consent. Candidates can withdraw at any time by emailing hello@remyrecruits.co.uk." },
+  ];
+
+  const faqList = document.getElementById('faq-list');
+  if (faqList) {
+    faqs.forEach((item, i) => {
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = 'border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--paper);';
+      wrapper.innerHTML = `
+        <button onclick="toggleFaq(${i})" id="faq-btn-${i}" style="width:100%; text-align:left; padding:1rem 1.25rem; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-family:DM Sans,sans-serif; font-size:0.95rem; font-weight:600; color:var(--ink); gap:1rem;">
+          <span>${item.q}</span>
+          <span id="faq-icon-${i}" style="font-size:1.2rem; flex-shrink:0; transition:transform 0.2s; color:var(--accent);">+</span>
+        </button>
+        <div id="faq-ans-${i}" style="display:none; padding:0 1.25rem 1rem; font-size:0.9rem; color:var(--mid); line-height:1.65; font-weight:300;">${item.a}</div>
+      `;
+      faqList.appendChild(wrapper);
+    });
+  }
+
+  function toggleFaq(i) {
+    const ans = document.getElementById('faq-ans-' + i);
+    const icon = document.getElementById('faq-icon-' + i);
+    const open = ans.style.display === 'block';
+    ans.style.display = open ? 'none' : 'block';
+    icon.textContent = open ? '+' : '−';
+    icon.style.transform = open ? 'rotate(0deg)' : 'rotate(0deg)';
+  }
+
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>
